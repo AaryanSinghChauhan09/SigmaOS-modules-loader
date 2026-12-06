@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# sigmaos-modules — kernel module manager for SigmaOS.
+# List/inspect/load/unload kernel modules via kmod(8) tools.
+# Inspired by lsmod(8), modprobe(8), and GNOME Kernel Modules UI.
+#
+# Commands:
+#   sigmaos-modules list [FILTER]     Loaded modules (optional filter)
+#   sigmaos-modules avail [FILTER]    Available modules (modules.dep)
+#   sigmaos-modules info NAME         Module info (description, deps)
+#   sigmaos-modules load NAME         Load module (sudo)
+#   sigmaos-modules unload NAME       Unload module (sudo)
+#   sigmaos-modules deps NAME         Dependency tree
+#   -h, --help                        Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 kmod tools missing.
+
+set -u
+PROG="sigmaos-modules"
+LSMOD="${SIGMAOS_LSMOD:-lsmod}"
+MODPROBE="${SIGMAOS_MODPROBE:-modprobe}"
+MODINFO="${SIGMAOS_MODINFO:-modinfo}"
+DEPMOD="${SIGMAOS_DEPMOD:-/lib/modules/$(uname -r)/modules.dep}"
+SUDO="${SIGMAOS_SUDO:-sudo}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  list [FILTER]     Loaded modules
+  avail [FILTER]    Available modules from modules.dep
+  info NAME         Module metadata
+  load NAME         Load module
+  unload NAME       Unload module
+  deps NAME         Show dependencies
+  -h, --help        Show this help
+EOF
+}
+
+have_tools() {
+    command -v "$LSMOD" >/dev/null 2>&1 && command -v "$MODPROBE" >/dev/null 2>&1 || {
+        echo "$PROG: kmod tools missing" >&2; return 2; }
+}
+
+cmd_list() {
+    have_tools || return 2
+    local f="${1:-}"
+    "$LSMOD" 2>/dev/null | awk 'NR>1{print $1, $3"K"}' | grep -i "$f" | head -40
+}
+
+cmd_avail() {
+    have_tools || return 2
+    local f="${1:-}"
+    [[ -f "$DEPMOD" ]] || { echo "$PROG: no modules.dep at $DEPMOD" >&2; return 1; }
+    cut -d: -f1 "$DEPMOD" | sed 's|.*/||;s|\.ko.*||' | sort -u | grep -i "$f" | head -40
+}
+
+cmd_info() {
+    have_tools || return 2
+    local n="${1:-}"
+    [[ -n "$n" ]] || { echo "Usage: $PROG info NAME" >&2; return 1; }
+    "$MODINFO" "$n" 2>/dev/null | grep -E '^(filename|description|author|license|depends|vermagic|parm)' | head -15
+}
+
+cmd_load() {
+    have_tools || return 2
+    local n="${1:-}"
+    [[ -n "$n" ]] || { echo "Usage: $PROG load NAME" >&2; return 1; }
+    $SUDO "$MODPROBE" "$n" && echo "loaded: $n"
+}
+
+cmd_unload() {
+    have_tools || return 2
+    local n="${1:-}"
+    [[ -n "$n" ]] || { echo "Usage: $PROG unload NAME" >&2; return 1; }
+    $SUDO "$MODPROBE" -r "$n" && echo "unloaded: $n"
+}
+
+cmd_deps() {
+    have_tools || return 2
+    local n="${1:-}"
+    [[ -n "$n" ]] || { echo "Usage: $PROG deps NAME" >&2; return 1; }
+    "$MODPROBE" --show-depends "$n" 2>/dev/null | grep -E '^insmod|depends' | head -20
+}
+
+case "${1:-list}" in
+    list)   shift; cmd_list "$@" ;;
+    avail)  shift; cmd_avail "$@" ;;
+    info)   shift; cmd_info "$@" ;;
+    load)   shift; cmd_load "$@" ;;
+    unload) shift; cmd_unload "$@" ;;
+    deps)   shift; cmd_deps "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")     cmd_list ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac

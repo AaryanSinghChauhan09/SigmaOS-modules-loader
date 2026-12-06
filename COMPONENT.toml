@@ -1,0 +1,26 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-modules"
+kind = "system_tool"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-modules"
+license = "GPL-3.0-or-later"
+description = "Kernel module manager — list/avail/info/load/unload/deps."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["kernel-modules"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; live-verified commands"
+next_milestone = ""
