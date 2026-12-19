@@ -1,6 +1,6 @@
 ---
 name: sigmaos-modules-loader-maintenance
-description: Maintain SigmaOS-modules-loader (sigmaos): Kernel module manager — list/avail/info/load/unload/deps.
+description: "Maintain SigmaOS-modules-loader (sigmaos): Kernel module manager — list/avail/info/load/unload/deps."
 ---
 
 # SigmaOS-modules-loader Maintenance & Parity Skill
