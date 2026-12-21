@@ -1,12 +1,8 @@
 # Changelog
 
-All notable changes to `SigmaOS-modules-loader` are documented in this file.
+## Unreleased
 
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
+### Changed
 
-## [Unreleased]
-
-### Added
-
-- Initial SigmaOS component implementation: Kernel module manager — list/avail/info/load/unload/deps.
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `f123bdd`)
+- Initial component: SigmaOS-modules-loader (2026-12-06, `356f716`)
