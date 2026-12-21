@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 1 source file(s), ~50 LOC + 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-modules`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(contributing): replace stub with fleet-standard guide (2026-12-21)
+- **Last commit:** docs(status): add generated What's-next block (maturity + milestone) (2026-12-21)
 - **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
@@ -22,6 +22,13 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** kernel-modules
 - **Depends on:** —
+
+## What's next
+
+- **Declared maturity:** `Stable`
+- **Test evidence:** bash -n clean; live-verified commands
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
 
