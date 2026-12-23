@@ -3,8 +3,7 @@
 ## Build & Test
 
 ```sh
-bash -n sigmaos-modules
-./sigmaos-modules --help
+true  # no build step — implementation pending
 ```
 
 ## Rules
