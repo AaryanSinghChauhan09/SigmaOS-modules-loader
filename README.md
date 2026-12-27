@@ -2,7 +2,7 @@
 
 - **Description:** Kernel module manager — list/avail/info/load/unload/deps.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
+- **Language:** Shell · **Maturity:** Stable
 - **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-modules`
 - **Tests:** `tests/` present
 - **Provides:** `kernel-modules`
@@ -23,7 +23,7 @@ Exit code: 0 ok, 1 usage, 2 kmod tools missing.
 
 ## Test evidence
 
-bash -n clean; live-verified commands
+bash -n clean; live-verified list/info/avail/deps on real kernel (iwlwifi->cfg80211 tree)
 
 ## Quick start
 
