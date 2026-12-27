@@ -2,8 +2,8 @@
 
 - **Description:** Kernel module manager — list/avail/info/load/unload/deps.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-modules`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-modules`
 - **Tests:** `tests/` present
 - **Provides:** `kernel-modules`
 
@@ -12,24 +12,20 @@
 ```
 sigmaos-modules list [FILTER]     Loaded modules (optional filter)
   sigmaos-modules avail [FILTER]    Available modules (modules.dep)
-  sigmaos-modules info NAME         Module info (description, deps)
-  sigmaos-modules load NAME         Load module (sudo)
-  sigmaos-modules unload NAME       Unload module (sudo)
-  sigmaos-modules deps NAME         Dependency tree
+  sigmaos-modules info NAME         Parameters, holders, notes
+  sigmaos-modules load NAME         Load module (sudo, via modprobe)
+  sigmaos-modules unload NAME       Unload module (sudo, via modprobe)
+  sigmaos-modules deps NAME         Dependency tree (modules.dep)
   -h, --help                        Show this help
 
-Exit code: 0 ok, 1 usage, 2 kmod tools missing.
+Exit code: 0 ok, 1 usage, 2 kmod data/tools missing.
 ```
 
 ## Test evidence
 
-bash -n clean; live-verified list/info/avail/deps on real kernel (iwlwifi->cfg80211 tree)
+bash -n clean; live-verified /proc/modules + /sys/module + modules.dep (list/avail/info/deps)
 
 ## Quick start
-
-```sh
-(no build recipe — see AGENTS.md)
-```
 
 ```sh
 ./sigmaos-modules --help
@@ -43,7 +39,8 @@ bash -n clean; live-verified list/info/avail/deps on real kernel (iwlwifi->cfg80
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-modules
+./sigmaos-modules
 ```
 
 ## Agent notes
