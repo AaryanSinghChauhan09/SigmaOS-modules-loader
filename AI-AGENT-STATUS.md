@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-modules`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
@@ -26,7 +26,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## What's next
 
 - **Declared maturity:** `Stable`
-- **Test evidence:** bash -n clean; live-verified commands
+- **Test evidence:** bash -n clean; live-verified /proc/modules + /sys/module + modules.dep (list/avail/info/deps)
 - Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
