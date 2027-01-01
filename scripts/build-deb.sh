@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: Kernel module manager — list/avail/info/load/unload/deps.
- Kernel module manager — list/avail/info/load/unload/deps.
+ SigmaOS component: Kernel module manager — list/avail/info/load/unload/deps.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
