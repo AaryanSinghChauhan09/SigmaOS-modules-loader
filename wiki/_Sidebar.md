@@ -1,6 +1,7 @@
 ## SigmaOS-modules-loader
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-modules-loader — Development Plan
 - [modules-loader_Wiki](modules-loader_Wiki.md) — SigmaOS-modules-loader Component Wiki
 
 ## Fleet
